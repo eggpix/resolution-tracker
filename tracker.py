@@ -44,15 +44,23 @@ def tracker_menu() -> None:
 def load_tracker() -> None:
     clear_terminal()
     filename = input("Enter the name of the file to open: ")
-    with open(f"{filename}.json", "r", encoding="utf-8") as f:
-        tracker_data = json.load(f)
-    tracker_menu()
-    with open(f"{filename}.json", "w", encoding="utf-8") as f:
-        json.dump(tracker_data, f, indent=4)
+    if not filename.endswith(".json"):
+        filename = filename + ".json"
+    try:
+        with open(filename, "r", encoding="utf-8") as f:
+            tracker_data = json.load(f)
+        tracker_menu()
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(tracker_data, f, indent=4)
+    except FileNotFoundError:
+        print("Error: No file with that name exists")
 
 def new_tracker() -> None:
     clear_terminal()
     filename = input("Name your new file: ")
+    if not filename:
+        print("Error: Provide a file name")
+        return
     with open(f"{filename}.json", "w", encoding="utf-8") as f:
         json.dump(tracker_data, f, indent=4)
     tracker_menu()
