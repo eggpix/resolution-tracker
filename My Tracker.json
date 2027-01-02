@@ -1,3 +1,9 @@
 {
-    "resolutions": {}
+    "resolutions": {
+        "Microwave Cookies": {
+            "name": "Microwave Cookies",
+            "desc": "I want to eat 2 cookies every single day this year.",
+            "freq": 1
+        }
+    }
 }
